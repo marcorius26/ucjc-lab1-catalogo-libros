@@ -2,21 +2,75 @@
 
 # Laboratorio 1 · Catálogo de libros
 
-Programación Avanzada y Entornos de Desarrollo para la IA · Tema 1
+Programación Avanzada y Entornos de Desarrollo para la IA · Tema 1 · Marcos Sánchez
 
-Obtén los datos de una tienda de libros ficticia (https://books.toscrape.com), prepáralos, explóralos y muéstralos en una app interactiva.
+Scraping de la tienda ficticia [books.toscrape.com](https://books.toscrape.com), procesamiento y análisis de los datos con pandas, y una app interactiva con Streamlit para explorarlos.
 
-Tienes libertad para elegir las librerías, los campos que extraes y cómo presentas los datos. Explica en el notebook qué has usado y por qué.
+## Estructura
 
-## Qué vas a practicar
+```
+├── lab1_catalogo_libros.ipynb   # notebook ejecutado: scraping, procesamiento, análisis y reflexión
+├── app.py                       # app de Streamlit (generada desde el notebook con %%writefile)
+├── requirements.txt             # dependencias
+├── data/
+│   ├── raw/libros_raw.csv       # datos crudos tal como salen del scraping
+│   └── processed/libros.csv     # datos limpios que lee la app
+└── README.md
+```
 
-| Paso | Contenido | Día |
-|---|---|---|
-| Entorno y dependencias | `venv` o `uv`, `requirements.txt` | 3 |
-| Scraping | por ejemplo `requests` y `BeautifulSoup` | 2 |
-| Procesamiento y análisis | por ejemplo pandas o Polars, y una librería de gráficos | 1 y 2 |
-| App interactiva | Streamlit, Gradio, Dash, Panel... | 2 |
-| Git y GitHub | repositorio, commits claros y README | 3 |
-| Uso de IA | reflexión sobre el asistente de programación | 3 |
+## Datos
 
-El procesamiento de datos se hace de forma básica; lo veremos en detalle en el Tema 2.
+- 1000 libros de las 50 categorías de la tienda, recorriendo todas las páginas de cada categoría.
+- Del listado: título, categoría, precio, valoración (1-5) y disponibilidad.
+- De la ficha de cada libro (reto): UPC, unidades en stock, nº de reseñas, impuestos y descripción.
+- Scraping responsable: `User-Agent` identificativo, pausa de 0,2 s entre peticiones y caché en `data/raw/` para no repetir la descarga.
+
+## Instalación
+
+Con [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv venv .venv --python 3.12
+uv pip install -r requirements.txt
+```
+
+O con `venv` y `pip`:
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux / macOS
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Uso
+
+Ejecutar el notebook (si `data/raw/libros_raw.csv` existe, no se repite el scraping; para forzarlo, pon `FORZAR_SCRAPING = True`):
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace lab1_catalogo_libros.ipynb
+```
+
+Lanzar la app:
+
+```bash
+streamlit run app.py
+```
+
+Se abre en http://localhost:8501. La app permite:
+
+- Filtrar por texto en el título, categorías, rango de precio, valoración y stock mínimo, y ocultar las categorías sospechosas (`Default`, `Add a comment`).
+- Ver métricas del resultado (nº de libros, precio medio, valoración media, stock total).
+- Gráficos interactivos (Plotly): distribución del precio, libros por valoración, categorías con más libros y precio frente a valoración.
+- Una tabla ordenable con enlace a cada ficha y descarga del resultado en CSV.
+- La ficha de un libro con su portada y descripción.
+
+## Principales conclusiones
+
+- No hay relación entre precio y valoración (correlación prácticamente nula).
+- Las categorías `Default` y `Add a comment` son errores de la fuente: agrupan libros sin una categoría real.
+- Varios campos no aportan información (tipo de producto, impuesto, nº de reseñas y disponibilidad son constantes).
+
+El detalle está en el notebook.
