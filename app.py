@@ -12,7 +12,7 @@ DATA_PATH = Path(__file__).parent / "data" / "processed" / "libros.csv"
 SOSPECHOSAS = {"Default", "Add a comment"}
 ESTRELLAS = {1: "★☆☆☆☆", 2: "★★☆☆☆", 3: "★★★☆☆", 4: "★★★★☆", 5: "★★★★★"}
 
-st.set_page_config(page_title="Catálogo de libros", page_icon="📚", layout="wide")
+st.set_page_config(page_title="Catálogo de libros", layout="wide")
 
 
 @st.cache_data
@@ -26,9 +26,8 @@ if not DATA_PATH.exists():
 
 libros = cargar_datos(DATA_PATH)
 
-st.title("📚 Catálogo de books.toscrape.com")
-st.caption("Laboratorio 1 · Programación Avanzada y Entornos de Desarrollo para la IA · "
-           "datos obtenidos por scraping de una tienda ficticia")
+st.title("Catálogo de books.toscrape.com")
+st.caption("Laboratorio 1 - Programación Avanzada y Entornos de Desarrollo para la IA")
 
 # ------------------------------------------------------------------ filtros
 with st.sidebar:
@@ -74,7 +73,7 @@ if vista.empty:
 
 # ------------------------------------------------------------------ gráficos
 tab_resumen, tab_relacion, tab_tabla, tab_ficha = st.tabs(
-    ["📊 Resumen", "🔍 Precio vs. valoración", "📋 Tabla", "📖 Ficha de un libro"])
+    ["Resumen", "Precio vs. valoración", "Tabla", "Ficha de un libro"])
 
 with tab_resumen:
     izq, der = st.columns(2)
@@ -126,7 +125,7 @@ with tab_tabla:
             "url": st.column_config.LinkColumn("Ficha", display_text="abrir"),
         },
     )
-    st.download_button("⬇️ Descargar selección (CSV)", tabla.to_csv(index=False).encode("utf-8"),
+    st.download_button("Descargar selección (CSV)", tabla.to_csv(index=False).encode("utf-8"),
                        file_name="libros_filtrados.csv", mime="text/csv")
 
 with tab_ficha:
