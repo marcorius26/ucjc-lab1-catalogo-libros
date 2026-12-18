@@ -11,6 +11,7 @@ Scraping de la tienda ficticia [books.toscrape.com](https://books.toscrape.com),
 ```
 ├── lab1_catalogo_libros.ipynb   # notebook ejecutado: scraping, procesamiento, análisis y reflexión
 ├── app.py                       # app de Streamlit (generada desde el notebook con %%writefile)
+├── .streamlit/config.toml       # tema de la app (colores, fuente, bordes)
 ├── requirements.txt             # dependencias
 ├── data/
 │   ├── raw/libros_raw.csv       # datos crudos tal como salen del scraping
@@ -59,13 +60,13 @@ Lanzar la app:
 streamlit run app.py
 ```
 
-Se abre en http://localhost:8501. La app permite:
+Se abre en http://localhost:8501. La app tiene un diseño de portal web clásico (ancho fijo, cabecera con menú, ruta de navegación, cajas con barra de título y tablas con filas alternas) y permite:
 
-- Filtrar por texto en el título, categorías, rango de precio, valoración y stock mínimo, y ocultar las categorías sospechosas (`Default`, `Add a comment`).
-- Ver métricas del resultado (nº de libros, precio medio, valoración media, stock total).
+- Buscar desde el panel lateral por texto en el título, categorías, rango de precio, valoración y stock mínimo, y excluir las categorías sospechosas (`Default`, `Add a comment`).
+- Ver un resumen de la consulta (nº de libros, precio medio, valoración media, stock total).
+- Consultar el listado de libros, ordenable y paginado, con enlace a cada ficha y descarga del resultado en CSV.
 - Gráficos interactivos (Plotly): distribución del precio, libros por valoración, categorías con más libros y precio frente a valoración.
-- Una tabla ordenable con enlace a cada ficha y descarga del resultado en CSV.
-- La ficha de un libro con su portada y descripción.
+- Ver la ficha de un libro con su portada, sus datos y la descripción.
 
 ## Principales conclusiones
 
